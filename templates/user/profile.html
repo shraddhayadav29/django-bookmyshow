@@ -1,0 +1,32 @@
+{%extends "user/basic.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>profile</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{u_form.as_p}}
+        <div>
+            <button class="btn btn-primary mt-2" type="submit">Update profile</button>
+        </div>
+    </form>
+
+    <p>want to change your password? <a href="{% url 'reset_password' %}">Reset it here</a>.</p>
+
+
+<h2>booking</h2>
+<ul>
+    {%for booling in bookings %}
+    <li>
+        movie:{(booking.movie.name)}<br>
+        theater:{(booking.theater.name)}<br>
+        seat:{(booking.seat.seat_number)}<br>
+        bookedat:{(booking.booked_at)}
+    </li>
+    {% empty %}
+    <li>no booking yet</li>
+    {% endfor %}
+</ul>
+
+</div>
+{% endblock %}
